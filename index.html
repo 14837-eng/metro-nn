@@ -805,7 +805,7 @@
         evdokia_start:
           "https://nn.rbc.ru/nn/freenews/6a181c3a9a794725aba1c10e?from=main_lines_7",
         alena_start: "https://nn.rbc.ru/nn/freenews/6a181c3a9a794725aba1c10e",
-        alena_100m: "https://t.me/metroHH/2802",
+        alena_100m: "https://t.me/metroHH/2855",
         vladimir_finish:
           "https://nn.rbc.ru/nn/freenews/6943cee19a79472d6e5d24a8?from=regional_newsfeed",
         sennaya_start: "https://nn.rbc.ru/nn/freenews/69789ad49a79470a0d1ceed5",
@@ -988,7 +988,7 @@
       initMapStyleSwitcher(map);
 
       // ============================================================
-      // ДАННЫЕ (актуализировано на 18.09.2026)
+      // ДАННЫЕ (актуализировано на 30.10.2026)
       // ============================================================
       const lines = [
         {
@@ -1097,9 +1097,9 @@
               tunnelInfo: {
                 left: { done: 270, total: 485, percent: 56, unit: "колец" },
                 right: {
-                  done: 100,
+                  done: 200,
                   total: 730,
-                  percent: 14,
+                  percent: 27,
                   started: true,
                   unit: "метров",
                 },
@@ -1134,8 +1134,8 @@
                     src: "evdokia_50",
                   },
                   {
-                    text: "Проходка правого тоннеля от «Горьковской» (щит «Алёна»): пройдено 100 из 730 метров (14%), щит вышел за границы стартового котлована",
-                    progress: 14,
+                    text: "Проходка правого тоннеля от «Горьковской» (щит «Алёна»): пройдено 200 из 730 метров (27%)",
+                    progress: 27,
                     src: "alena_100m",
                   },
                 ],
@@ -1505,7 +1505,7 @@
           }
 
           popupContent += `<div class="popup-year">Ожидаемый год открытия: ${station.year || "—"}</div>`;
-          popupContent += `<div class="popup-note">Данные на сентябрь 2026 г.</div>`;
+          popupContent += `<div class="popup-note">Данные на октябрь 2026 г.</div>`;
         }
 
         const sizes = getPopupSizes();
@@ -1775,7 +1775,7 @@
           weight: 5,
           offset: -TUNNEL_OFFSET_METERS,
           started: true,
-          progress: { done: 100, total: 730, unit: "метров" },
+          progress: { done: 200, total: 730, unit: "метров" },
           shield: { name: "Алёна", atEnd: true },
           label: "Правый тоннель (Горьковская → Пл. Свободы)",
         },
