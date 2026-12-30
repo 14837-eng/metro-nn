@@ -108,7 +108,7 @@
         background: #9e9e9e;
       }
 
-      /* ===================== MAP STYLE SWITCHER (на карте, обычный HTML) ===================== */
+      /* ===================== MAP STYLE SWITCHER ===================== */
       .map-style-control {
         position: absolute;
         right: 10px;
@@ -283,7 +283,7 @@
           opacity 0.2s ease;
       }
 
-      /* ===================== ZOOM CONTROL: СЕРЕДИНА СПРАВА ===================== */
+      /* ===================== ZOOM CONTROL ===================== */
       .leaflet-top.leaflet-right {
         top: 50%;
         transform: translateY(-50%);
@@ -433,6 +433,41 @@
       }
       .leaflet-popup-content {
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* ===================== ТУННЕЛЬНЫЕ ПОДПИСИ ===================== */
+      .tunnel-tooltip {
+        background: rgba(255, 255, 255, 0.97);
+        color: #1a1a2e;
+        border: 1px solid rgba(0, 0, 0, 0.14);
+        border-radius: 7px;
+        padding: 3px 8px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        white-space: nowrap;
+      }
+      .tunnel-tooltip::before {
+        display: none;
+      }
+      .tunnel-tooltip.finished {
+        background: #4caf50;
+        color: #ffffff;
+        border-color: #388e3c;
+        box-shadow: 0 2px 8px rgba(46, 125, 50, 0.4);
+      }
+
+      body[data-map-style="dark"] .tunnel-tooltip {
+        background: rgba(26, 26, 46, 0.95);
+        color: #e8ecf5;
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      body[data-map-style="dark"] .tunnel-tooltip.finished {
+        background: #4caf50;
+        color: #ffffff;
+        border-color: #2e7d32;
       }
 
       /* ===================== ACCORDION ===================== */
@@ -660,6 +695,11 @@
           line-height: 30px;
           font-size: 16px;
         }
+
+        .tunnel-tooltip {
+          font-size: 10px;
+          padding: 2px 6px;
+        }
       }
 
       @media (max-width: 400px) {
@@ -726,7 +766,7 @@
     <div class="map-container">
       <div id="map"></div>
 
-      <!-- Переключатель подложки: обычный HTML, без Leaflet API -->
+      <!-- Переключатель подложки -->
       <div class="map-style-control" id="mapStyleControl">
         <button
           class="ms-toggle"
@@ -790,7 +830,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
       // ============================================================
-      // БАЗА ИСТОЧНИКОВ (используется только для ссылок в пунктах прогресса)
+      // БАЗА ИСТОЧНИКОВ
       // ============================================================
       const SOURCES = {
         svobody_beton:
@@ -806,13 +846,14 @@
           "https://nn.mk.ru/social/2026/11/05/shchit-evdokiya-proshel-samuyu-glubokuyu-tochku-marshruta-v-nizhnem-novgorode.html",
         evdokia_start:
           "https://nn.rbc.ru/nn/freenews/6a181c3a9a794725aba1c10e?from=main_lines_7",
-        // Завершение проходки щитом «Евдокия» (28.12.2026)
         evdokia_finish: "https://mintrans.nobl.ru/presscenter/news/222401/",
-        alena_start: "https://nn.rbc.ru/nn/freenews/6a181c3a9a794725aba1c10e",
+        alena_start:
+          "https://nn.rbc.ru/nn/freenews/6a181c3a9a794725aba1c10e",
         alena_100m: "https://t.me/metroHH/2855",
         vladimir_finish:
           "https://nn.rbc.ru/nn/freenews/6943cee19a79472d6e5d24a8?from=regional_newsfeed",
-        sennaya_start: "https://nn.rbc.ru/nn/freenews/69789ad49a79470a0d1ceed5",
+        sennaya_start:
+          "https://nn.rbc.ru/nn/freenews/69789ad49a79470a0d1ceed5",
         sennaya_kompleks:
           "https://mt.pravda-nn.ru/blog/43676099333/Stantsionnyiy-kompleks-metro-nachali-vozvodit-na-ploschadi-Senno",
         sennaya_kp: "https://www.nnov.kp.ru/daily/277780/5245643/",
@@ -861,7 +902,7 @@
           if (typeof popup._updatePosition === "function")
             popup._updatePosition();
         } catch (e) {
-          /* игнорируем — попап мог быть уже закрыт */
+          /* игнорируем */
         }
       }
 
@@ -878,11 +919,11 @@
       }
 
       // ============================================================
-      // ГРАНИЦЫ ПРОСМОТРА: Нижегородская область
+      // ГРАНИЦЫ ПРОСМОТРА
       // ============================================================
       const NN_OBLAST_BOUNDS = L.latLngBounds(
-        [54.2, 41.4], // юго-запад (lat, lng)
-        [58.1, 47.9], // северо-восток (lat, lng)
+        [54.2, 41.4],
+        [58.1, 47.9],
       );
 
       // ============================================================
@@ -905,7 +946,7 @@
       }).addTo(map);
 
       // ============================================================
-      // ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ ПОДЛОЖКИ — обычный HTML-элемент над картой
+      // ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ ПОДЛОЖКИ
       // ============================================================
       function initMapStyleSwitcher(map) {
         const STORAGE_KEY = "nn-metro-map-style";
@@ -958,7 +999,7 @@
           try {
             localStorage.setItem(STORAGE_KEY, style);
           } catch (e) {
-            /* localStorage может быть недоступен */
+            /* localStorage недоступен */
           }
         }
 
@@ -1104,8 +1145,12 @@
               year: "весна 2028",
               line: "Автозаводская",
               tunnelInfo: {
-                // ЛЕВЫЙ ТОННЕЛЬ ЗАВЕРШЁН 28.12.2026
-                left: { done: 485, total: 485, percent: 100, unit: "колец" },
+                left: {
+                  done: 485,
+                  total: 485,
+                  percent: 100,
+                  unit: "колец",
+                },
                 right: {
                   done: 200,
                   total: 730,
@@ -1387,7 +1432,7 @@
       const createdMarkers = {};
 
       // ============================================================
-      // ПОСТРОЕНИЕ АККОРДЕОНА С КЛИКАБЕЛЬНЫМИ ССЫЛКАМИ
+      // ПОСТРОЕНИЕ АККОРДЕОНА
       // ============================================================
       function buildAccordion(stages, tunnelInfo) {
         let html = '<div class="accordion">';
@@ -1466,9 +1511,9 @@
             tHtml += `<div class="stage-text" style="margin-bottom:6px;">
               Левый тоннель (Горьковская → Свободы):
               <div class="stage-progress-container" style="margin-top:3px;">
-                <div class="stage-progress-fill" style="width:${leftPercent}%"></div>
+                <div class="stage-progress-fill" style="width:${leftPercent}%; background: linear-gradient(90deg, #4caf50, #81c784);"></div>
               </div>
-              <div class="stage-progress-text">${t.done} / ${t.total} ${unit} (${leftPercent}%) — завершён 28.12.2026</div>
+              <div class="stage-progress-text">✅ ${t.done} / ${t.total} ${unit} (${leftPercent}%) — завершён 28.12.2026</div>
             </div>`;
           }
           if (tunnelInfo.right) {
@@ -1485,7 +1530,7 @@
               <div class="stage-progress-container" style="margin-top:3px;">
                 <div class="stage-progress-fill" style="width:${rightProgress}%"></div>
               </div>
-              <div class="stage-progress-text">${statusText} — щит «Алёна», данные на 28.10.2026</div>
+              <div class="stage-progress-text">🚧 ${statusText} — щит «Алёна», данные на 28.10.2026</div>
             </div>`;
           }
           if (tunnelInfo.toSvobody) {
@@ -1738,10 +1783,48 @@
         return { done, rest };
       }
 
+      // ============================================================
+      // СТРЕЛКИ НАПРАВЛЕНИЯ ВДОЛЬ ТРАССЫ ТОННЕЛЯ
+      // ============================================================
+      function addDirectionArrows(path, color, count) {
+        if (!path || path.length < 2 || count < 1) return;
+        for (let k = 1; k <= count; k++) {
+          const t = k / (count + 1);
+          const point = pointAlongPath(path, t);
+          const t0 = Math.max(0, t - 0.015);
+          const t1 = Math.min(1, t + 0.015);
+          const p0 = pointAlongPath(path, t0);
+          const p1 = pointAlongPath(path, t1);
+
+          const latMid = (p0[0] + p1[0]) / 2;
+          const cosLat = Math.cos((latMid * Math.PI) / 180);
+          const dx = (p1[1] - p0[1]) * cosLat;
+          const dy = p1[0] - p0[0];
+          const angle = (Math.atan2(dx, dy) * 180) / Math.PI;
+
+          const arrowIcon = L.divIcon({
+            className: "tunnel-arrow",
+            html: `<div style="
+              transform: rotate(${angle}deg);
+              color: ${color};
+              font-size: 15px;
+              line-height: 1;
+              text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+              font-weight: 700;
+            ">▲</div>`,
+            iconSize: [16, 16],
+            iconAnchor: [8, 8],
+          });
+
+          L.marker(point, { icon: arrowIcon, interactive: false }).addTo(map);
+        }
+      }
+
       const ROUND_STYLE = { lineCap: "round", lineJoin: "round" };
       const SMOOTH_SAMPLES = 16;
 
-      const TUNNEL_OFFSET_METERS = 6;
+      // Увеличенное смещение, чтобы два тоннеля были визуально различимы
+      const TUNNEL_OFFSET_METERS = 12;
 
       const ROUTE_BASE_ZOOM = 13;
       const routeLayers = [];
@@ -1805,6 +1888,7 @@
         return main;
       }
 
+      // ---- Иконки щитов ----
       const shieldIcon = L.divIcon({
         className: "shield-marker",
         html: `<div style="
@@ -1818,6 +1902,21 @@
         iconAnchor: [8, 8],
       });
 
+      const finishedShieldIcon = L.divIcon({
+        className: "shield-marker finished",
+        html: `<div style="
+                  width: 20px; height: 20px;
+                  background: #4caf50;
+                  border-radius: 50%;
+                  border: 3px solid white;
+                  box-shadow: 0 0 0 3px rgba(76,175,80,0.35);
+                  display: flex; align-items: center; justify-content: center;
+                  color: #fff; font-size: 12px; font-weight: 700;
+              ">✓</div>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+      });
+
       const START_POSITION_FROM_GORCOVSKAYA = [56.31515, 44.0008];
 
       const tunnels = [
@@ -1828,11 +1927,11 @@
           color: "#ff9800",
           weight: 5,
           offset: TUNNEL_OFFSET_METERS,
-          // ПРОХОДКА ЗАВЕРШЕНА 28.12.2026: 485 из 485 колец
-          progress: { done: 485, total: 485 },
+          progress: { done: 485, total: 485, unit: "колец" },
           shield: { name: "Евдокия", atEnd: true },
+          finishedDate: "28.12.2026",
           label:
-            "Левый тоннель (Горьковская → Пл. Свободы) — проходка завершена",
+            "Левый тоннель (Горьковская → Пл. Свободы)",
         },
         {
           id: "right",
@@ -1873,6 +1972,9 @@
         return [from, ...via, to];
       }
 
+      // ============================================================
+      // ОТРИСОВКА ТОННЕЛЕЙ
+      // ============================================================
       tunnels.forEach((t) => {
         let path = buildTunnelPath(t);
         if (!path) return;
@@ -1881,61 +1983,135 @@
         path = smoothPath(path, SMOOTH_SAMPLES);
 
         const hasMeters = t.progress && t.progress.unit === "метров";
-        const percent = t.progress
-          ? Math.round((t.progress.done / t.progress.total) * 100)
-          : 0;
+        const total = t.progress ? t.progress.total : 0;
+        const done = t.progress ? t.progress.done : 0;
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        const unitLabel = t.progress?.unit || "колец";
 
-        if (t.complete) {
+        // --------------------------------------------------------
+        // ПОЛНОСТЬЮ ЗАВЕРШЁННЫЙ ТОННЕЛЬ
+        // --------------------------------------------------------
+        if (t.complete || (t.progress && done >= total)) {
+          const finishedLabel =
+            `${t.label}` +
+            (t.progress
+              ? `<br>✅ Проходка завершена${t.finishedDate ? " " + t.finishedDate : ""}` +
+                `<br>${done} из ${total} ${unitLabel} (100%)`
+              : "");
+
           addCasedPolyline(path, {
             color: t.color,
             weight: t.weight,
-            opacity: 0.8,
-          }).bindPopup(t.label);
+            opacity: 0.95,
+          }).bindPopup(finishedLabel);
+
+          // Стрелки направления
+          addDirectionArrows(path, t.color, 2);
+
+          // Зелёный бейдж «✓» на середине трассы
+          const midPoint = pointAlongPath(path, 0.5);
+          L.marker(midPoint, {
+            icon: L.divIcon({
+              className: "tunnel-finished-badge",
+              html: `<div style="
+                width: 22px; height: 22px;
+                background: #4caf50;
+                border-radius: 50%;
+                border: 3px solid #fff;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+                display: flex; align-items: center; justify-content: center;
+                font-size: 12px; color: #fff; font-weight: 700;
+              ">✓</div>`,
+              iconSize: [22, 22],
+              iconAnchor: [11, 11],
+            }),
+            interactive: false,
+          }).addTo(map);
+
+          // Щит в конце трассы (демонтирован)
+          if (t.shield?.atEnd) {
+            const endPoint = path[path.length - 1];
+            L.marker(endPoint, { icon: finishedShieldIcon, zIndexOffset: 400 })
+              .addTo(map)
+              .bindPopup(
+                `🛠️ ТПМК «${t.shield.name}»<br>` +
+                  `✅ Проходка завершена${t.finishedDate ? " " + t.finishedDate : ""}<br>` +
+                  `${done} из ${total} ${unitLabel} (100%)`,
+              )
+              .bindTooltip(`✓ «${t.shield.name}» — завершено`, {
+                permanent: true,
+                direction: "top",
+                offset: [0, -16],
+                className: "tunnel-tooltip finished",
+              });
+          }
           return;
         }
 
-        if (t.progress && t.progress.done > 0) {
+        // --------------------------------------------------------
+        // ТОННЕЛЬ В РАБОТЕ (частичная проходка)
+        // --------------------------------------------------------
+        if (t.progress && done > 0) {
           const t01 = hasMeters
-            ? Math.min(1, t.progress.done / t.progress.total)
-            : t.progress.done / t.progress.total;
-          const { done, rest } = splitPath(path, t01);
-          const donePoint = pointAlongPath(path, t01);
+            ? Math.min(1, done / total)
+            : done / total;
+          const { done: donePath, rest } = splitPath(path, t01);
+          const shieldPoint = pointAlongPath(path, t01);
 
           const progressLabel = hasMeters
-            ? `Пройдено ${t.progress.done} из ${t.progress.total} ${t.progress.unit} (${percent}%)`
-            : `Пройдено ${t.progress.done} из ${t.progress.total} колец (${percent}%)`;
+            ? `Пройдено ${done} из ${total} ${unitLabel} (${percent}%)`
+            : `Пройдено ${done} из ${total} ${unitLabel} (${percent}%)`;
 
-          addCasedPolyline(done, {
+          // Пройденная часть — сплошная
+          addCasedPolyline(donePath, {
             color: t.color,
             weight: t.weight,
-            opacity: 0.9,
-          }).bindPopup(`${t.label}<br>${progressLabel}`);
+            opacity: 0.95,
+          }).bindPopup(`${t.label}<br>🚧 ${progressLabel}`);
 
+          addDirectionArrows(donePath, t.color, 1);
+
+          // Оставшаяся часть — пунктир
           if (rest.length > 1) {
             addCasedPolyline(rest, {
               color: t.color,
               weight: 3,
-              opacity: 0.5,
+              opacity: 0.45,
               dashArray: "10, 10",
-            }).bindPopup(`${t.label}: оставшийся участок`);
+            }).bindPopup(
+              `${t.label}<br>📋 Осталось пройти: ${total - done} ${unitLabel}`,
+            );
+            addDirectionArrows(rest, t.color, 1);
           }
 
-          if (t.shield?.atEnd) {
-            L.marker(donePoint, { icon: shieldIcon })
+          // Маркер щита в текущей точке
+          if (t.shield) {
+            L.marker(shieldPoint, { icon: shieldIcon, zIndexOffset: 450 })
               .addTo(map)
               .bindPopup(
-                `🛠️ Щит «${t.shield.name}» — текущее положение<br>` +
-                  progressLabel,
+                `🛠️ ТПМК «${t.shield.name}»<br>🚧 ${progressLabel}`,
+              )
+              .bindTooltip(
+                `🚧 «${t.shield.name}» — ${percent}%`,
+                {
+                  permanent: true,
+                  direction: "top",
+                  offset: [0, -16],
+                  className: "tunnel-tooltip",
+                },
               );
           }
           return;
         }
 
+        // --------------------------------------------------------
+        // ТОННЕЛЬ НАЧАТ, НО БЕЗ ДАННЫХ О ПРОГРЕССЕ
+        // --------------------------------------------------------
         if (t.started) {
           const shieldPart = t.shield ? `щитом «${t.shield.name}» ` : "";
           const statusText =
             t.progress && t.progress.done > 0
-              ? `Пройдено ${t.progress.done} из ${t.progress.total} ${t.progress.unit || "колец"}`
+              ? `Пройдено ${t.progress.done} из ${t.progress.total} ${unitLabel}`
               : "Проходка начата, данных о прогрессе нет";
           addCasedPolyline(path, {
             color: t.color,
@@ -1943,11 +2119,12 @@
             opacity: 0.5,
             dashArray: "5, 8",
           }).bindPopup(`${t.label}<br>${statusText} (${shieldPart}начата)`);
+          addDirectionArrows(path, t.color, 1);
         }
       });
 
       // ============================================================
-      // СТАРТОВАЯ ПЛОЩАДКА (стартовый котлован щитов)
+      // СТАРТОВАЯ ПЛОЩАДКА
       // ============================================================
       const startSiteIcon = L.divIcon({
         className: "start-site-marker",
@@ -1977,6 +2154,9 @@
             `<div class="popup-note">Отсюда ведётся проходка двух тоннелей в сторону станции «Площадь Свободы».</div>`,
         );
 
+      // ============================================================
+      // СУЩЕСТВУЮЩИЕ ЛИНИИ
+      // ============================================================
       lines
         .filter((l) => l.name !== "Строящиеся станции")
         .forEach((line) => {
@@ -1999,7 +2179,7 @@
       updateRouteWeights();
 
       // ============================================================
-      // АДАПТИВ: пересчёт попапов при изменении размеров окна
+      // АДАПТИВ
       // ============================================================
       function updatePopupSizes() {
         const sizes = getPopupSizes();
@@ -2026,7 +2206,7 @@
       window.addEventListener("orientationchange", onViewportChange);
 
       // ============================================================
-      // PWA: регистрация service worker
+      // PWA
       // ============================================================
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
