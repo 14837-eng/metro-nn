@@ -802,8 +802,12 @@
           "https://strategy.nobl.ru/novosti/na-ploshhadi-svobodyi-pristupili-k-stroitelstvu-stanczionnogo-kompleksa-metro/",
         evdokia_50:
           "https://nn.aif.ru/society/tonneleprohodcheskiy-shchit-evdokiya-preodolel-bolee-50-marshruta-v-nizhnem",
+        evdokia_393:
+          "https://nn.mk.ru/social/2026/11/05/shchit-evdokiya-proshel-samuyu-glubokuyu-tochku-marshruta-v-nizhnem-novgorode.html",
         evdokia_start:
           "https://nn.rbc.ru/nn/freenews/6a181c3a9a794725aba1c10e?from=main_lines_7",
+        // Завершение проходки щитом «Евдокия» (28.12.2026)
+        evdokia_finish: "https://mintrans.nobl.ru/presscenter/news/222401/",
         alena_start: "https://nn.rbc.ru/nn/freenews/6a181c3a9a794725aba1c10e",
         alena_100m: "https://t.me/metroHH/2855",
         vladimir_finish:
@@ -822,6 +826,12 @@
           "https://pravda-nn.ru/news/izyato-uzhe-85-uchastkov-popadayushhih-v-zonu-stroitelstva-metro-v-sormove/",
         sormovskaya_garages: "https://news.mail.ru/society/72236665/",
         sormovskaya_finance: "https://fedpress.ru/news/52/society/3438755",
+        sennaya_rails_ready: "https://vestinn.ru/news/society/237045/",
+        sormovskaya_79_objects:
+          "https://pravda-nn.ru/news/eshhe-79-obektov-predstoit-snesti-na-meste-strojploshhadki-metro-v-sormove/",
+        obdelka_total_10_5k:
+          "https://nn.mk.ru/social/2026/11/03/10-5-tys-tonn-obdelki-ulozhenno-v-tonnelyakh-ot-stancii-gorkovskaya.html",
+        tg_2976: "https://t.me/metroHH/2976",
       };
 
       // ============================================================
@@ -910,7 +920,6 @@
           container.querySelectorAll(".ms-menu button[data-style]"),
         );
 
-        // Метаданные берём из самой разметки, чтобы не дублировать список в JS
         const STYLE_META = {};
         itemButtons.forEach((btn) => {
           STYLE_META[btn.dataset.style] = {
@@ -988,7 +997,7 @@
       initMapStyleSwitcher(map);
 
       // ============================================================
-      // ДАННЫЕ (актуализировано на 30.10.2026)
+      // ДАННЫЕ (актуализировано на 28.12.2026)
       // ============================================================
       const lines = [
         {
@@ -1091,11 +1100,12 @@
               lat: 56.31782,
               lng: 44.013717,
               status: "building",
-              progress: 27,
-              year: "август 2027",
+              progress: 35,
+              year: "весна 2028",
               line: "Автозаводская",
               tunnelInfo: {
-                left: { done: 270, total: 485, percent: 56, unit: "колец" },
+                // ЛЕВЫЙ ТОННЕЛЬ ЗАВЕРШЁН 28.12.2026
+                left: { done: 485, total: 485, percent: 100, unit: "колец" },
                 right: {
                   done: 200,
                   total: 730,
@@ -1122,6 +1132,14 @@
                     text: "Монтаж обвязочной балки завершён — основание станции готово",
                     src: "svobody_beam_done",
                   },
+                  {
+                    text: "Щит «Евдокия» преодолел самую глубокую точку маршрута — 22 метра под землёй",
+                    src: "evdokia_393",
+                  },
+                  {
+                    text: "Проходка левого тоннеля от «Горьковской» завершена: щит «Евдокия» прошёл около 720 м, смонтировано 485 колец, вышел в демонтажную камеру на площади Свободы (28.12.2026)",
+                    src: "evdokia_finish",
+                  },
                 ],
                 current: [
                   {
@@ -1129,23 +1147,23 @@
                     src: "svobody_beton",
                   },
                   {
-                    text: "Проходка левого тоннеля от «Горьковской» (щит «Евдокия»): 270 из 485 колец",
-                    progress: 56,
-                    src: "evdokia_50",
-                  },
-                  {
-                    text: "Проходка правого тоннеля от «Горьковской» (щит «Алёна»): пройдено 200 из 730 метров (27%)",
+                    text: "Проходка правого тоннеля от «Горьковской» (щит «Алёна»): пройдено 200 из 730 метров, смонтировано 126 из 486 колец (данные на 28.10.2026)",
                     progress: 27,
                     src: "alena_100m",
+                  },
+                  {
+                    text: "Всего в двух тоннелях от «Горьковской» уложено 10,5 тыс. тонн железобетонной обделки (данные на 03.11.2026)",
+                    src: "obdelka_total_10_5k",
+                  },
+                  {
+                    text: "Подготовка демонтажной камеры на площади Свободы: готова на 65% — смонтировано 205 т металлоконструкций и 200 т распорной системы, вывезено 22 тыс. м³ грунта (данные на 27.11.2026)",
+                    progress: 65,
+                    src: "tg_2976",
                   },
                 ],
                 remaining: [
                   {
-                    text: "Завершение проходки левого тоннеля от «Горьковской» (щит «Евдокия»)",
-                    src: "evdokia_50",
-                  },
-                  {
-                    text: "Завершение проходки правого тоннеля от «Горьковской» (щит «Алёна»)",
+                    text: "Завершение проходки правого тоннеля от «Горьковской» (щит «Алёна») — осталось 530 метров / 360 колец",
                     src: "alena_100m",
                   },
                   {
@@ -1160,24 +1178,31 @@
                     text: "Монтаж инженерных систем и благоустройство",
                     src: "svobody_kompleks",
                   },
+                  {
+                    text: "Тестовый запуск движения планируется на конец 2027 года, открытие — весной 2028 года (заявление губернатора Г. Никитина от 25.11.2026)",
+                    src: "tg_2976",
+                  },
                 ],
               },
               detail:
                 "Строительство развёрнуто в котловане на глубине свыше 10 метров. " +
                 "Обвязочная балка смонтирована, идёт возведение монолитного каркаса станции. " +
                 "Всего для железобетонных элементов потребуется более 580 м³. " +
-                "Работы сосредоточены в районе ул. Варварской — вблизи готовых тоннелей метро.",
+                "Работы сосредоточены в районе ул. Варварской — вблизи готовых тоннелей метро. " +
+                "Левый тоннель от «Горьковской» полностью пройден щитом «Евдокия» (485 колец, ~720 м). " +
+                "Демонтажная камера на площади Свободы готова на 65%.",
               outlook:
                 "Пассажиропоток в верхнюю часть города вырастет до 12,5 млн человек в год. " +
-                "Станция станет частью крупного транспортно-пересадочного узла.",
+                "Станция станет частью крупного транспортно-пересадочного узла. " +
+                "Открытие станции ожидается весной 2028 года.",
             },
             {
               name: "Сенная",
               lat: 56.32237,
               lng: 44.03726,
               status: "building",
-              progress: 35,
-              year: "август 2027",
+              progress: 40,
+              year: "весна 2028",
               line: "Автозаводская",
               tunnelInfo: {
                 toSvobody: { done: 2, total: 2, percent: 100 },
@@ -1200,6 +1225,14 @@
                     text: "Обвязочная балка: 33 т арматуры, 600 м³ бетона — завершена",
                     src: "sennaya_kompleks",
                   },
+                  {
+                    text: "Завершено бетонирование тоннелей до «Площади Свободы»: в правом тоннеле основание для путей уложено полностью, в левом — работы подходят к завершению",
+                    src: "sennaya_rails_ready",
+                  },
+                  {
+                    text: "Завезено около 900 тонн рельсов для укладки путей",
+                    src: "sennaya_rails_ready",
+                  },
                 ],
                 current: [
                   {
@@ -1207,11 +1240,20 @@
                     progress: 0,
                     src: "sennaya_start",
                   },
+                  {
+                    text: "Подготовка к укладке путевого бетона и рельсов после проверки работ Федеральным центром строительного контроля",
+                    progress: 90,
+                    src: "sennaya_rails_ready",
+                  },
                 ],
                 remaining: [
                   {
                     text: "Строительство подземных путей под улицей Горького",
                     src: "sennaya_kp",
+                  },
+                  {
+                    text: "Завершение проходки тоннелей до конца 2026 года, затем укладка путей и путевого бетона (данные на конец ноября 2026)",
+                    src: "tg_2976",
                   },
                   {
                     text: "Архитектурно-отделочные работы",
@@ -1230,10 +1272,12 @@
               detail:
                 "Работы ведутся одновременно на поверхности и на глубине ~16 метров. " +
                 "Монолитные стены станции возведены, обвязочная балка готова, идёт устройство перекрытий. " +
-                "Строительство развернулось после положительного заключения Главгосэкспертизы (ноябрь 2025).",
+                "Строительство развернулось после положительного заключения Главгосэкспертизы (ноябрь 2025). " +
+                "Проходка тоннелей практически завершена — до конца 2026 года её планируется закончить полностью.",
               outlook:
                 "Продление Автозаводской линии станет драйвером развития площади Сенной. " +
-                "Здесь появится ТПУ и более 300 тыс. кв. м новой недвижимости.",
+                "Здесь появится ТПУ и более 300 тыс. кв. м новой недвижимости. " +
+                "Открытие станции ожидается весной 2028 года.",
             },
             {
               name: "Сормовская",
@@ -1257,6 +1301,10 @@
                     text: "Выкуп и переоформление зданий на ул. Станционной",
                     src: "sormovskaya_snos",
                   },
+                  {
+                    text: "Подготовительные работы по продлению линии выполнены на 95% (данные на 25.11.2026)",
+                    src: "tg_2976",
+                  },
                 ],
                 current: [
                   {
@@ -1273,6 +1321,16 @@
                     text: "Снос гаражей на ул. Станционной (старт 01.09.2026)",
                     progress: 30,
                     src: "sormovskaya_garages",
+                  },
+                  {
+                    text: "Снос 79 нежилых объектов на площадке строительства",
+                    progress: 0,
+                    src: "sormovskaya_79_objects",
+                  },
+                  {
+                    text: "Проектирование, выявление внешних коммуникаций и изъятие недвижимости в зоне строительства (часть вопросов решается через суд)",
+                    progress: 95,
+                    src: "tg_2976",
                   },
                 ],
                 remaining: [
@@ -1296,14 +1354,20 @@
                     text: "Этап 8: благоустройство прилегающей территории",
                     src: "sormovskaya_clear",
                   },
+                  {
+                    text: "Сроки строительства продлены до конца 2029 года; финансирование (более 19 млрд руб.) закладывается в бюджет на 2027–2029 годы, допсоглашение планируется заключить в декабре 2026 года",
+                    src: "tg_2976",
+                  },
                 ],
               },
               detail:
                 "Строительство разделено на 8 этапов для нивелирования рисков и контроля стоимости. " +
-                "Станция расположится на ул. Станционной — рядом с железнодорожной платформой.",
+                "Станция расположится на ул. Станционной — рядом с железнодорожной платформой. " +
+                "Подготовительные работы выполнены на 95% (данные на 25.11.2026).",
               outlook:
                 "Станция «Сормовская» и сеть пригородных электричек станут частью " +
-                "крупного транспортно-пересадочного узла в заречной части города.",
+                "крупного транспортно-пересадочного узла в заречной части города. " +
+                "Официальный срок завершения строительства — конец 2029 года.",
             },
           ],
         },
@@ -1398,12 +1462,13 @@
           if (tunnelInfo.left) {
             const t = tunnelInfo.left;
             const unit = t.unit || "колец";
+            const leftPercent = t.percent != null ? t.percent : 0;
             tHtml += `<div class="stage-text" style="margin-bottom:6px;">
               Левый тоннель (Горьковская → Свободы):
               <div class="stage-progress-container" style="margin-top:3px;">
-                <div class="stage-progress-fill" style="width:${t.percent}%"></div>
+                <div class="stage-progress-fill" style="width:${leftPercent}%"></div>
               </div>
-              <div class="stage-progress-text">${t.done} / ${t.total} ${unit} (${t.percent}%)</div>
+              <div class="stage-progress-text">${t.done} / ${t.total} ${unit} (${leftPercent}%) — завершён 28.12.2026</div>
             </div>`;
           }
           if (tunnelInfo.right) {
@@ -1420,13 +1485,13 @@
               <div class="stage-progress-container" style="margin-top:3px;">
                 <div class="stage-progress-fill" style="width:${rightProgress}%"></div>
               </div>
-              <div class="stage-progress-text">${statusText} — щит «Алёна»</div>
+              <div class="stage-progress-text">${statusText} — щит «Алёна», данные на 28.10.2026</div>
             </div>`;
           }
           if (tunnelInfo.toSvobody) {
             tHtml += `<div class="stage-text">
               Тоннели до «Площади Свободы»:
-              <div style="font-size:11px; color:#4caf50; margin-top:2px; font-weight:600;">✅ Построены (2 из 2)</div>
+              <div style="font-size:11px; color:#4caf50; margin-top:2px; font-weight:600;">✅ Построены (2 из 2), готовы к укладке рельсов</div>
             </div>`;
           }
           html += `<div class="acc-item">
@@ -1505,7 +1570,7 @@
           }
 
           popupContent += `<div class="popup-year">Ожидаемый год открытия: ${station.year || "—"}</div>`;
-          popupContent += `<div class="popup-note">Данные на октябрь 2026 г.</div>`;
+          popupContent += `<div class="popup-note">Данные на 28.12.2026</div>`;
         }
 
         const sizes = getPopupSizes();
@@ -1763,9 +1828,11 @@
           color: "#ff9800",
           weight: 5,
           offset: TUNNEL_OFFSET_METERS,
-          progress: { done: 270, total: 485 },
+          // ПРОХОДКА ЗАВЕРШЕНА 28.12.2026: 485 из 485 колец
+          progress: { done: 485, total: 485 },
           shield: { name: "Евдокия", atEnd: true },
-          label: "Левый тоннель (Горьковская → Пл. Свободы)",
+          label:
+            "Левый тоннель (Горьковская → Пл. Свободы) — проходка завершена",
         },
         {
           id: "right",
@@ -1813,7 +1880,6 @@
         if (t.offset) path = offsetPath(path, t.offset);
         path = smoothPath(path, SMOOTH_SAMPLES);
 
-        // Для тоннелей с прогрессом в метрах (не в кольцах) — считаем процент отдельно
         const hasMeters = t.progress && t.progress.unit === "метров";
         const percent = t.progress
           ? Math.round((t.progress.done / t.progress.total) * 100)
@@ -1829,8 +1895,6 @@
         }
 
         if (t.progress && t.progress.done > 0) {
-          // Для метров используем процент от общего прогресса, но не прогрессбар
-          // по кольцам: t01 — доля пройденного пути
           const t01 = hasMeters
             ? Math.min(1, t.progress.done / t.progress.total)
             : t.progress.done / t.progress.total;
